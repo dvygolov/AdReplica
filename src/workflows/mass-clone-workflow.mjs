@@ -194,8 +194,16 @@ export class MassCloneWorkflow {
   }
 
   async rollbackTarget(report, accountId) {
+    const { state } = this.dependencies;
     const { log } = this.dependencies.logging;
     const { graphFetch } = this.dependencies.graphClient;
+    if (state.deleteDraftsOnError === false) {
+      log(
+        "warn",
+        "Rollback skipped: deleting drafts on error is turned off, so what this target created stays in the account.",
+      );
+      return { deleted: 0, failed: 0, skipped: true };
+    }
     const created = Array.isArray(report?.created) ? report.created : [];
     let deleted = 0;
     let failed = 0;
@@ -339,12 +347,24 @@ export class MassCloneWorkflow {
     // Meta sometimes rejects a freshly written draft ad with a publishing error
     // that clears once the ad is written again. Roll the draft back and retry
     // the target once instead of dropping it from the batch.
+    const deleteOnError = state.deleteDraftsOnError !== false;
+    const transientFailure = isTransientFragmentFailure(
+      report?.validation?.errors,
+    );
+    // A retry only makes sense on a clean draft, so with deletion turned off
+    // the target is left exactly as it is instead of being written twice.
     const transient =
-      !state.massStop && isTransientFragmentFailure(report?.validation?.errors);
+      !state.massStop && deleteOnError && transientFailure;
+    if (!state.massStop && !deleteOnError && transientFailure) {
+      log(
+        "info",
+        `Mass clone: ${target.name} hit a transient draft publishing error; the retry is skipped because deleting drafts on error is turned off.`,
+      );
+    }
     if (!transient && report?.validation?.errors?.length) {
       log(
         "info",
-        `Mass clone: ${target.name} will not be retried; Meta rejects this draft for a reason a retry cannot fix (billing or permissions).`,
+        `Mass clone: ${target.name} will not be retried; Meta rejects this draft for a reason a retry cannot fix.`,
       );
     }
     if (transient) {
@@ -373,6 +393,15 @@ export class MassCloneWorkflow {
     }
     const rolled = await this.rollbackTarget(report, target.accountId);
     row.rollback = rolled;
+    if (rolled.skipped) {
+      row.message =
+        `${row.message} Created objects kept: deleting drafts on error is off.`.trim();
+      log(
+        "warn",
+        `Mass clone: ${target.name} failed; created objects were kept.`,
+      );
+      return false;
+    }
     if (rolled.deleted) {
       row.message =
         `${row.message} Deleted ${rolled.deleted} created object(s).`.trim();

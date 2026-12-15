@@ -1,37 +1,37 @@
 {
   "app": "AdReplica",
-  "build": "261126b1",
-  "version": "261126b1",
-  "generatedAt": "2026-11-26T05:22:17.300Z",
+  "build": "031226b1",
+  "version": "031226b1",
+  "generatedAt": "2026-12-03T11:47:11.576Z",
   "payload": {
     "encoding": "base64",
-    "sha256": "d41b1cb6b1835e76d762924cf8a61d36a3e83a58cb5716dbd674a9050b317872",
-    "byteLength": 393821
+    "sha256": "d16f46eaaf001a17f947e5b0943f383e5e263d513a4e20d734a4a7d074458e93",
+    "byteLength": 394203
   },
   "chunks": [
     {
       "index": 1,
       "file": "og/chunk-001.html",
-      "url": "https://adreplica.pages.dev/adreplica/261126b1/og/chunk-001",
+      "url": "https://adreplica.pages.dev/adreplica/031226b1/og/chunk-001",
       "latestUrl": "https://adreplica.pages.dev/adreplica/latest/og/chunk-001",
       "ogObjectId": "",
       "base64Length": 350000,
-      "base64Sha256": "73da6f210383bc46a5bbb4e6c1150199fdcadac3979a24b9d246a9c070272624"
+      "base64Sha256": "fe1cddcef235b5199be1f5ff5124a421df96f8a7670cf9285e36df2b52159763"
     },
     {
       "index": 2,
       "file": "og/chunk-002.html",
-      "url": "https://adreplica.pages.dev/adreplica/261126b1/og/chunk-002",
+      "url": "https://adreplica.pages.dev/adreplica/031226b1/og/chunk-002",
       "latestUrl": "https://adreplica.pages.dev/adreplica/latest/og/chunk-002",
       "ogObjectId": "",
-      "base64Length": 175096,
-      "base64Sha256": "ea9d8b2532c5b93a6c370813523cbb228b09f04462e2f99c5b6459aff2fc1e80"
+      "base64Length": 175604,
+      "base64Sha256": "1ecbb8bb6b8ff76c317cd8e4ee97b59c47139c49e4e8c2b754381839c8bab98f"
     }
   ],
   "source": "adreplica.js",
   "chunkSize": 350000,
   "payloadFile": "payload.js",
   "manifestFile": "manifest.html",
-  "manifestUrl": "https://adreplica.pages.dev/adreplica/261126b1/manifest",
+  "manifestUrl": "https://adreplica.pages.dev/adreplica/031226b1/manifest",
   "latestManifestUrl": "https://adreplica.pages.dev/adreplica/latest/manifest"
 }

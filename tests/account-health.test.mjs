@@ -207,3 +207,21 @@ test("publishing errors that clear on a re-check are treated as transient", () =
   assert.equal(isTransientFragmentFailure([]), false);
   assert.equal(isTransientFragmentFailure(null), false);
 });
+
+test("invalid iOS campaign attribution is not retried", () => {
+  assert.equal(
+    isTransientFragmentFailure([
+      {
+        ad_object_type: "ad_set",
+        active_errors: [
+          {
+            error_type: "AD_DRAFT_PUBLISHING",
+            error_code: 3955009,
+            error_summary: "Invalid Campaign Attribution For Non-iOS14+ Campaign",
+          },
+        ],
+      },
+    ]),
+    false,
+  );
+});

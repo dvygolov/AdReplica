@@ -37,6 +37,7 @@ Then open Facebook Ads Manager and click the bookmark.
 - Clone source campaigns into another ad account without saving intermediate files.
 - Remap Facebook Pages, Page Backed Instagram identities, pixels, catalogs, and product sets.
 - Preserve dynamic creative, URL tags, videos/images, language customizations, and catalog ad settings where supported.
+- Preserve iOS 14+ app campaign attribution and the promoted application in draft and direct imports.
 - Use an OG-backed loader with SHA-256 verification and `localStorage` payload cache to work around Ads Manager CSP.
 
 ## Files

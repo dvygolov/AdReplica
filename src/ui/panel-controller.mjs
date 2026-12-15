@@ -266,6 +266,10 @@ export class PanelController {
         <div class="sk-footer sk-hidden" id="${APP_ID}-clone-footer">
           <div class="sk-hint" id="${APP_ID}-clone-hint">${t("clone.hint")}</div>
           <div class="sk-bar-right">
+            <label class="sk-toggle" title="${t("opt.deleteDraftsOnErrorHint")}">
+              <input type="checkbox" id="${APP_ID}-delete-drafts-on-error" />
+              <span>${t("opt.deleteDraftsOnError")}</span>
+            </label>
             <button data-role="busy-lock" id="${APP_ID}-clone" class="sk-primary">${t("btn.clone")}</button>
           </div>
         </div>
@@ -342,6 +346,33 @@ export class PanelController {
     dom.logsDock = root.querySelector(`#${APP_ID}-logs-dock`);
     dom.logDock = root.querySelector(`#${APP_ID}-log-dock`);
     dom.downloadLogsDock = root.querySelector(`#${APP_ID}-download-logs-dock`);
+    dom.deleteDraftsOnError = root.querySelector(
+      `#${APP_ID}-delete-drafts-on-error`,
+    );
+
+    // Deleting what a failed run created is on by default; the choice is kept
+    // between sessions so a deliberate "keep drafts" stays in effect.
+    const DELETE_DRAFTS_KEY = "adreplica.panel.deleteDraftsOnError.v1";
+    try {
+      state.deleteDraftsOnError =
+        localStorage.getItem(DELETE_DRAFTS_KEY) !== "0";
+    } catch {
+      state.deleteDraftsOnError = true;
+    }
+    if (dom.deleteDraftsOnError) {
+      dom.deleteDraftsOnError.checked = state.deleteDraftsOnError;
+      dom.deleteDraftsOnError.addEventListener("change", (event) => {
+        state.deleteDraftsOnError = event.target.checked;
+        try {
+          localStorage.setItem(
+            DELETE_DRAFTS_KEY,
+            state.deleteDraftsOnError ? "1" : "0",
+          );
+        } catch {
+          /* private mode: the choice just does not survive a reload */
+        }
+      });
+    }
 
     // The log dock opens to the right of the panel; the stage re-centres both.
     const LOG_DOCK_KEY = "adreplica.panel.logDock.v1";

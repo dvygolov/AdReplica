@@ -399,6 +399,17 @@ export class ImportWorkflow {
             "Draft updated. Existing unpublished campaigns were preserved.",
           );
         } catch (error) {
+          if (state.deleteDraftsOnError === false) {
+            report.notice(
+              "Draft fragments created by this import were kept: deleting drafts on error is turned off.",
+              { stage: "rollback" },
+            );
+            log(
+              "warn",
+              "Draft import failed; the created draft fragments were kept because deleting drafts on error is turned off.",
+            );
+            throw error;
+          }
           try {
             const rollback = await rollbackDraftImport(
               state.importAccountId,

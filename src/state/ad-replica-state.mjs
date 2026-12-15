@@ -35,6 +35,8 @@ export class AdReplicaState {
     this.importAsDraft = true;
     this.importStatus = "PAUSED";
     this.importPreserveSchedule = false;
+    // Failed runs delete what they created unless the operator turns it off.
+    this.deleteDraftsOnError = true;
     this.cloneSourceAccountId = "";
     this.cloneSourceCampaignId = "";
     this.cloneSourceCampaigns = [];

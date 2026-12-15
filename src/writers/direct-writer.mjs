@@ -50,6 +50,12 @@ export class DirectWriter {
     if (campaign.buying_type) {
       body.buying_type = campaign.buying_type;
     }
+    if (typeof campaign.is_skadnetwork_attribution === "boolean") {
+      body.is_skadnetwork_attribution = campaign.is_skadnetwork_attribution;
+    }
+    if (campaign.promoted_object) {
+      body.promoted_object = deepClone(campaign.promoted_object);
+    }
     const startTime = normalizeScheduleValue(campaign.start_time, 0, {
       preservePast: state.importPreserveSchedule,
     });

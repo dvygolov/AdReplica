@@ -321,7 +321,22 @@ export function buildStudioStyles(appId) {
         margin-top: 10px;
         flex-wrap: wrap;
       }
-      #${appId} .sk-bar-right { display: flex; gap: 6px; }
+      #${appId} .sk-bar-right { display: flex; gap: 6px; align-items: center; }
+      #${appId} label.sk-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #a0a0a0;
+        cursor: pointer;
+      }
+      #${appId} label.sk-toggle input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        accent-color: #ffd400;
+        cursor: pointer;
+      }
       #${appId} .sk-hint { font-size: 11px; color: #8f8f8f; }
       #${appId} button.sk-info {
         width: 16px;

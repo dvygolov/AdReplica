@@ -66,6 +66,8 @@ export class CampaignExporter {
               "bid_strategy",
               "buying_type",
               "special_ad_categories",
+              "is_skadnetwork_attribution",
+              "promoted_object",
               "special_ad_category",
               "special_ad_category_country",
               "start_time",

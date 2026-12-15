@@ -102,15 +102,16 @@ const FRAGMENT_ERROR_HINTS = new Map([
 ]);
 
 /**
- * Publishing errors that clear on their own are worth one re-check. Billing and
- * permission errors never do: Meta keeps rejecting the same draft, so a retry
- * only repeats the failure and doubles the created objects.
+ * Publishing errors that clear on their own are worth one re-check. Billing,
+ * permission and invalid campaign configuration errors never do: Meta keeps
+ * rejecting the same draft, so a retry only repeats the failure.
  */
 const NON_RETRYABLE_FRAGMENT_CODES = new Set([
   1359188, // No Payment Method
   1487194, // permission / invalid token
   1772145, // Instagram actor is not linked to the target Page
   1815199, // ad account disabled
+  3955009, // campaign attribution requires an iOS 14+ campaign
 ]);
 const NON_RETRYABLE_FRAGMENT_HINTS = [/no payment method/i, /payment method/i];
 

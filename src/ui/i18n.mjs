@@ -73,6 +73,9 @@ const DICT = {
     "clone.s4note": "sequential, one account at a time",
     "clone.hint":
       "Select the target accounts in the table, then clone. A failed account is rolled back and the batch continues.",
+    "opt.deleteDraftsOnError": "Delete drafts on error",
+    "opt.deleteDraftsOnErrorHint":
+      "On: a failed run deletes the draft fragments it created. Off: they stay in the account for manual review.",
     "log.empty": "The operation log will appear here after the first run.",
     "clone.collapse": "Collapse or expand the source block",
     "clone.loading": "Loading the source campaign package...",
@@ -136,6 +139,7 @@ const DICT = {
     "job.running": "cloning…",
     "job.success": "cloned",
     "job.failed": "failed · rolled back",
+    "job.failedKept": "failed · drafts kept",
     "job.skipped": "skipped",
     "job.cancelled": "cancelled",
 
@@ -260,6 +264,9 @@ const DICT = {
     "clone.s4note": "последовательно, по одному кабинету",
     "clone.hint":
       "Отметьте кабинеты в таблице и запустите клонирование. Упавший кабинет откатывается, очередь продолжается.",
+    "opt.deleteDraftsOnError": "Удалять черновики при ошибках",
+    "opt.deleteDraftsOnErrorHint":
+      "Включено: при ошибке созданные черновики удаляются. Выключено: остаются в кабинете для ручной проверки.",
     "clone.mediaSummary": "Медиа источника ({count})",
     "clone.mappings": "Маппинг страниц, пикселей и каталогов",
     "clone.targetsHint": "выбрано {n} из {total} кабинетов",
@@ -325,6 +332,7 @@ const DICT = {
     "job.running": "клонируется…",
     "job.success": "готово",
     "job.failed": "ошибка · откатано",
+    "job.failedKept": "ошибка · черновики сохранены",
     "job.skipped": "пропущен",
     "job.cancelled": "отменён",
 

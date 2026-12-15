@@ -90,6 +90,19 @@ export class DraftWriter {
     if (campaign.buying_type) {
       values.push(draftItem("buying_type", campaign.buying_type));
     }
+    if (typeof campaign.is_skadnetwork_attribution === "boolean") {
+      values.push(
+        draftValueItem(
+          "is_skadnetwork_attribution",
+          campaign.is_skadnetwork_attribution,
+        ),
+      );
+    }
+    if (campaign.promoted_object) {
+      values.push(
+        draftJsonItem("promoted_object", campaign.promoted_object),
+      );
+    }
     const startTime = normalizeScheduleValue(campaign.start_time, 0, {
       preservePast: state.importPreserveSchedule,
     });

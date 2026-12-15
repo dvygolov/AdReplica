@@ -526,10 +526,14 @@ export class MassCloneView {
           : "";
         const copy =
           row.copyCount > 1 ? ` · ${row.copyIndex}/${row.copyCount}` : "";
+        const label =
+          row.status === "failed" && row.rollback?.skipped
+            ? "job.failedKept"
+            : JOB_LABELS[row.status] || row.status;
         return `<div class="sk-job sk-${escapeHtml(row.status)}">
           <div><b>${escapeHtml(row.name || row.accountId)}${escapeHtml(copy)}</b>
             <div class="sk-job-ph">${escapeHtml(
-              t(JOB_LABELS[row.status] || row.status),
+              t(label),
             )}${escapeHtml(detail)}${row.retried ? " · retried" : ""}</div>
             ${row.message ? `<div class="sk-job-msg">${escapeHtml(row.message)}</div>` : ""}
           </div>
