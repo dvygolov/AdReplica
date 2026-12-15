@@ -81,6 +81,10 @@ export class PanelController {
             <button id="${APP_ID}-close" class="sk-icon sk-close" data-always-enabled title="${t("btn.close")}" aria-label="${t("btn.close")}">&#x2715;</button>
             <div id="${APP_ID}-service-menu" class="sk-menu sk-hidden">
               <button data-role="busy-lock" id="${APP_ID}-clear-drafts" type="button">${t("menu.clearDrafts")}</button>
+              <label class="sk-menu-check" title="${t("opt.deleteDraftsOnErrorHint")}">
+                <input type="checkbox" id="${APP_ID}-delete-drafts-on-error" />
+                <span>${t("opt.deleteDraftsOnError")}</span>
+              </label>
               <button id="${APP_ID}-previous-version" type="button">${t("menu.prevVersion")}</button>
               <div id="${APP_ID}-version-note" class="sk-version-note" role="status"></div>
             </div>
@@ -266,10 +270,6 @@ export class PanelController {
         <div class="sk-footer sk-hidden" id="${APP_ID}-clone-footer">
           <div class="sk-hint" id="${APP_ID}-clone-hint">${t("clone.hint")}</div>
           <div class="sk-bar-right">
-            <label class="sk-toggle" title="${t("opt.deleteDraftsOnErrorHint")}">
-              <input type="checkbox" id="${APP_ID}-delete-drafts-on-error" />
-              <span>${t("opt.deleteDraftsOnError")}</span>
-            </label>
             <button data-role="busy-lock" id="${APP_ID}-clone" class="sk-primary">${t("btn.clone")}</button>
           </div>
         </div>

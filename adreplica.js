@@ -295,6 +295,26 @@ ${r.error}`:"";return`[${s}] ${r.kind} ${r.method}${c}${l}${d} ${r.url}${u}${p}`
         background: #343434;
         color: #ffd400;
       }
+      #${a} .sk-menu label.sk-menu-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border: 1px solid #3a3a3a;
+        border-radius: 8px;
+        background: #2b2b2b;
+        color: #eaeaea;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #${a} .sk-menu label.sk-menu-check input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #ffd400;
+        cursor: pointer;
+      }
       #${a} .sk-menu [role="status"] {
         padding: 0 4px;
         font-size: 11px;
@@ -455,22 +475,7 @@ ${r.error}`:"";return`[${s}] ${r.kind} ${r.method}${c}${l}${d} ${r.url}${u}${p}`
         margin-top: 10px;
         flex-wrap: wrap;
       }
-      #${a} .sk-bar-right { display: flex; gap: 6px; align-items: center; }
-      #${a} label.sk-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 11px;
-        color: #a0a0a0;
-        cursor: pointer;
-      }
-      #${a} label.sk-toggle input[type="checkbox"] {
-        width: 15px;
-        height: 15px;
-        margin: 0;
-        accent-color: #ffd400;
-        cursor: pointer;
-      }
+      #${a} .sk-bar-right { display: flex; gap: 6px; }
       #${a} .sk-hint { font-size: 11px; color: #8f8f8f; }
       #${a} button.sk-info {
         width: 16px;
@@ -1562,6 +1567,10 @@ ${r.error}`:"";return`[${s}] ${r.kind} ${r.method}${c}${l}${d} ${r.url}${u}${p}`
             <button id="${v}-close" class="sk-icon sk-close" data-always-enabled title="${w("btn.close")}" aria-label="${w("btn.close")}">&#x2715;</button>
             <div id="${v}-service-menu" class="sk-menu sk-hidden">
               <button data-role="busy-lock" id="${v}-clear-drafts" type="button">${w("menu.clearDrafts")}</button>
+              <label class="sk-menu-check" title="${w("opt.deleteDraftsOnErrorHint")}">
+                <input type="checkbox" id="${v}-delete-drafts-on-error" />
+                <span>${w("opt.deleteDraftsOnError")}</span>
+              </label>
               <button id="${v}-previous-version" type="button">${w("menu.prevVersion")}</button>
               <div id="${v}-version-note" class="sk-version-note" role="status"></div>
             </div>
@@ -1747,10 +1756,6 @@ ${r.error}`:"";return`[${s}] ${r.kind} ${r.method}${c}${l}${d} ${r.url}${u}${p}`
         <div class="sk-footer sk-hidden" id="${v}-clone-footer">
           <div class="sk-hint" id="${v}-clone-hint">${w("clone.hint")}</div>
           <div class="sk-bar-right">
-            <label class="sk-toggle" title="${w("opt.deleteDraftsOnErrorHint")}">
-              <input type="checkbox" id="${v}-delete-drafts-on-error" />
-              <span>${w("opt.deleteDraftsOnError")}</span>
-            </label>
             <button data-role="busy-lock" id="${v}-clone" class="sk-primary">${w("btn.clone")}</button>
           </div>
         </div>

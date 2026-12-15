@@ -241,3 +241,66 @@ test("a failed draft import keeps its fragments when deletion is off", async () 
   );
   assert.ok(logs.some((entry) => /kept/i.test(entry.message)));
 });
+
+test("the option lives in the settings menu and survives a remount", async () => {
+  const { JSDOM } = await import("jsdom");
+  const { createServices } = await import("../src/app/create-services.mjs");
+  const { AdReplicaState } = await import("../src/state/ad-replica-state.mjs");
+  const browser = new JSDOM(
+    "<!doctype html><html><head></head><body></body></html>",
+    {
+      url: "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=100000",
+    },
+  );
+  const previous = {
+    window: globalThis.window,
+    document: globalThis.document,
+    localStorage: globalThis.localStorage,
+  };
+  Object.assign(globalThis, {
+    window: browser.window,
+    document: browser.window.document,
+    localStorage: browser.window.localStorage,
+  });
+  try {
+    const state = new AdReplicaState();
+    state.sessionReady = true;
+    const dom = {};
+    const services = createServices({
+      state,
+      dom,
+      logger: { log() {} },
+      overrides: { sessionService: { initializeSession: async () => {} } },
+    });
+    services.panelController.mount();
+    const menu = dom.root.querySelector("#fb-sk-ad-replica-service-menu");
+    const box = menu.querySelector("#fb-sk-ad-replica-delete-drafts-on-error");
+    assert.ok(box, "the checkbox is inside the settings menu");
+    assert.equal(
+      dom.root.querySelector("#fb-sk-ad-replica-clone-footer").contains(box),
+      false,
+      "it is not in the clone footer",
+    );
+    assert.equal(box.checked, true, "deleting drafts is on by default");
+    box.checked = false;
+    box.dispatchEvent(new browser.window.Event("change"));
+    assert.equal(state.deleteDraftsOnError, false);
+    assert.equal(
+      browser.window.localStorage.getItem(
+        "adreplica.panel.deleteDraftsOnError.v1",
+      ),
+      "0",
+    );
+    services.panelController.destroy();
+    services.panelController.mount();
+    const remounted = dom.root.querySelector(
+      "#fb-sk-ad-replica-delete-drafts-on-error",
+    );
+    assert.equal(remounted.checked, false, "the choice survives a remount");
+    assert.equal(state.deleteDraftsOnError, false);
+    services.panelController.destroy();
+  } finally {
+    Object.assign(globalThis, previous);
+    browser.window.close();
+  }
+});

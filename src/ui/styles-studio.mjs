@@ -161,6 +161,26 @@ export function buildStudioStyles(appId) {
         background: #343434;
         color: #ffd400;
       }
+      #${appId} .sk-menu label.sk-menu-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border: 1px solid #3a3a3a;
+        border-radius: 8px;
+        background: #2b2b2b;
+        color: #eaeaea;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #${appId} .sk-menu label.sk-menu-check input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #ffd400;
+        cursor: pointer;
+      }
       #${appId} .sk-menu [role="status"] {
         padding: 0 4px;
         font-size: 11px;
@@ -321,22 +341,7 @@ export function buildStudioStyles(appId) {
         margin-top: 10px;
         flex-wrap: wrap;
       }
-      #${appId} .sk-bar-right { display: flex; gap: 6px; align-items: center; }
-      #${appId} label.sk-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 11px;
-        color: #a0a0a0;
-        cursor: pointer;
-      }
-      #${appId} label.sk-toggle input[type="checkbox"] {
-        width: 15px;
-        height: 15px;
-        margin: 0;
-        accent-color: #ffd400;
-        cursor: pointer;
-      }
+      #${appId} .sk-bar-right { display: flex; gap: 6px; }
       #${appId} .sk-hint { font-size: 11px; color: #8f8f8f; }
       #${appId} button.sk-info {
         width: 16px;
